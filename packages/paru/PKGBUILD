@@ -19,7 +19,7 @@ pkgdesc='Feature packed AUR helper'
 arch=('x86_64')
 url='https://github.com/morganamilo/paru'
 license=('GPL-3.0-or-later')
-depends=('git' 'pacman' 'libalpm.so>=14')
+depends=('git>=2.40' 'pacman>=7.1' 'libalpm.so' 'libssl.so' 'libcrypto.so')
 makedepends=('cargo')
 optdepends=('bat: colored pkgbuild printing'
             'devtools: build in chroot and downloading pkgbuilds')
@@ -29,7 +29,6 @@ sha256sums=('caa4a3ff8702e65a3c8124bfb153e7ea6c29f9a888e7a6381db1b341e78b819b')
 
 prepare() {
 	cd "$pkgname-$pkgver"
-	cargo update alpm alpm-utils
 	cargo fetch --locked --target "$(rustc -vV | sed -n 's|host: ||p')"
 }
 

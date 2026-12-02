@@ -6,9 +6,11 @@ pkgbase = paru
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cargo
-	depends = git
-	depends = pacman
-	depends = libalpm.so>=14
+	depends = git>=2.40
+	depends = pacman>=7.1
+	depends = libalpm.so
+	depends = libssl.so
+	depends = libcrypto.so
 	optdepends = bat: colored pkgbuild printing
 	optdepends = devtools: build in chroot and downloading pkgbuilds
 	backup = etc/paru.conf
