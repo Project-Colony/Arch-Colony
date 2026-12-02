@@ -38,7 +38,7 @@
 
 pkgbase=colony-firewall-control
 pkgname=('colony-firewall-control' 'colony-firewall-control-ebpf')
-pkgver=0.9.1
+pkgver=0.9.3
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/Project-Colony/Colony-Firewall-Control'
@@ -85,7 +85,7 @@ source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # pkg/PKGBUILD carries sha256sums=('SKIP') and its README says that must never
 # be published - a repository that signs its packages has no business skipping
 # the check on what went into them.
-sha256sums=('84257e314680ece3f89bf199bff4b54718d9b611e3b26fcf793797365e7f0a64')
+sha256sums=('3ff0f4d334b5eb6a94f032ec6f5d979fe8d11287b701d875683f4d2c5f6e0a4c')
 
 _srcname="Colony-Firewall-Control-$pkgver"
 

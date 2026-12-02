@@ -1,5 +1,5 @@
 pkgbase = colony-firewall-control
-	pkgver = 0.9.1
+	pkgver = 0.9.3
 	pkgrel = 1
 	url = https://github.com/Project-Colony/Colony-Firewall-Control
 	arch = x86_64
@@ -14,8 +14,8 @@ pkgbase = colony-firewall-control
 	makedepends = nftables
 	makedepends = wayland
 	options = !lto
-	source = colony-firewall-control-0.9.1.tar.gz::https://github.com/Project-Colony/Colony-Firewall-Control/archive/refs/tags/v0.9.1.tar.gz
-	sha256sums = 84257e314680ece3f89bf199bff4b54718d9b611e3b26fcf793797365e7f0a64
+	source = colony-firewall-control-0.9.3.tar.gz::https://github.com/Project-Colony/Colony-Firewall-Control/archive/refs/tags/v0.9.3.tar.gz
+	sha256sums = 3ff0f4d334b5eb6a94f032ec6f5d979fe8d11287b701d875683f4d2c5f6e0a4c
 
 pkgname = colony-firewall-control
 	pkgdesc = Per-application firewall for Colony: daemon, CLI and UI
@@ -26,7 +26,7 @@ pkgname = colony-firewall-control
 	depends = libxkbcommon
 	depends = wayland
 	depends = hicolor-icon-theme
-	depends = colony-firewall-control-ebpf=0.9.1-1
+	depends = colony-firewall-control-ebpf=0.9.3-1
 	optdepends = bubblewrap>=0.13.0: explicit headless application confinement
 	optdepends = libbpf: mandatory interface filters for application confinement
 	optdepends = libnotify: desktop notifications on new prompts
