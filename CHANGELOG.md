@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.4...v0.1.5) (2026-12-02)
+
+
+### Fixes
+
+* ship Colony Firewall Control 0.9.3 and paru 2.2.1 ([#18](https://github.com/Project-Colony/Arch-Colony/issues/18)) ([7aa2ea4](https://github.com/Project-Colony/Arch-Colony/commit/7aa2ea4be5ea25c8eb33f10db994c56103e9a36d))
+
 ## [0.1.4](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.3...v0.1.4) (2026-10-28)
 
 
