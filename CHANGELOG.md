@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.5...v0.1.6) (2026-12-02)
+
+
+### Documentation
+
+* point the download at 2026.12.02 ([22239d9](https://github.com/Project-Colony/Arch-Colony/commit/22239d96ae5b4d34d59e4e6379fd7215eafcf22d))
+
 ## [0.1.5](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.4...v0.1.5) (2026-12-02)
 
 
