@@ -203,7 +203,7 @@ jobs:
                 -exec pacman -U --noconfirm {} +
             done
             echo "::group::$dir"
-            cp -r "packages/$dir" /build/
+            cp -R "packages/$dir" /build/
             chown -R builder: "/build/$dir"
             (cd "/build/$dir" && runuser -u builder -- makepkg --syncdeps --noconfirm)
             echo "::endgroup::"
@@ -262,7 +262,7 @@ jobs:
           mkdir /build
           for dir in packages/*/; do
             dir=${dir%/}
-            cp -r "$dir" /build/
+            cp -R "$dir" /build/
             chown -R builder: "/build/${dir#packages/}"
             (cd "/build/${dir#packages/}" && runuser -u builder -- makepkg --allsource)
             mv /build/"${dir#packages/}"/*.src.tar.gz "$dest/packages/"
@@ -321,7 +321,7 @@ jobs:
           gpg --batch --quiet --import "$RUNNER_TEMP/colony.gpg"
           verify() {
             gpg --batch --status-fd 1 --verify "$1.sig" "$1" 2>/dev/null |
-              grep -q "^\[GNUPG:\] VALIDSIG .* $KEY_FPR\$" ||
+              grep "^\[GNUPG:\] VALIDSIG .* $KEY_FPR\$" >/dev/null ||
               fail "$1 is not signed by $KEY_FPR"
           }
 
@@ -498,7 +498,7 @@ jobs:
           # for. Another image under the same name would change what they
           # refer to.
           if gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
-              --jq '.[] | select(.draft | not) | .assets[].name' | grep -qxF "$name"; then
+              --jq '.[] | select(.draft | not) | .assets[].name' | grep -xF "$name" >/dev/null; then
             echo "::error::$name is already published. Images are named by the day they are built, so release again tomorrow, or rebuild with: gh workflow run release.yml -R $GITHUB_REPOSITORY --ref $TAG -f tag=$TAG"
             exit 1
           fi
@@ -724,7 +724,7 @@ jobs:
           gpg --batch --quiet --import dist/colony.gpg
           verify() {
             gpg --batch --status-fd 1 --verify "$1.sig" "$1" 2>/dev/null |
-              grep -q "^\[GNUPG:\] VALIDSIG .* $KEY_FPR\$" ||
+              grep "^\[GNUPG:\] VALIDSIG .* $KEY_FPR\$" >/dev/null ||
               fail "$1 is not signed by $KEY_FPR"
           }
           for f in dist/*.iso dist/*.iso.sha256 repo/*.pkg.tar.zst \
@@ -785,7 +785,7 @@ jobs:
             tar --zstd -xOf colony.db.tar.zst --wildcards '*/desc' | awk '/^%FILENAME%$/ { getline; print }')
           gh release view repo -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > assets.txt
           while read -r asset; do
-            printf '%s\n' "${keep[@]}" | grep -qxF -- "$asset" && continue
+            printf '%s\n' "${keep[@]}" | grep -xF -- "$asset" >/dev/null && continue
             echo "removing superseded $asset"
             gh release delete-asset repo "$asset" -R "$GITHUB_REPOSITORY" --yes
           done < assets.txt
