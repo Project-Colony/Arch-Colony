@@ -80,7 +80,7 @@ if [[ $WANT == colony-firewall-control-ebpf ]]; then
 	echo "==> the object as a user's machine receives it"
 	file "$obj" | sed 's/^.*: /    /'
 	readelf -S --wide "$obj" | grep -E '\.BTF' | sed 's/^/    /'
-	readelf -S --wide "$obj" | grep -q '\.BTF' || {
+	readelf -S --wide "$obj" | grep '\.BTF' >/dev/null || {
 		echo "FAIL: the delivered object has no .BTF - CO-RE would misresolve" >&2
 		exit 1
 	}

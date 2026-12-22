@@ -66,7 +66,7 @@ expect_added() {
 	n=$(grep -n '^[[:space:]]*\[colony\][[:space:]]*$' "$before" | cut -d: -f1)
 	[[ $(diff "$before" "$conf") == "${n}a$((n + 1))"$'\n'"> $LINE" ]] \
 		|| fail "$name: expected exactly '$LINE' after line $n:"$'\n'"$(diff "$before" "$conf")"
-	pacman-conf --config "$conf" --repo=colony SigLevel | grep -qx DatabaseRequired \
+	pacman-conf --config "$conf" --repo=colony SigLevel | grep -x DatabaseRequired >/dev/null \
 		|| fail "$name: pacman does not read DatabaseRequired for [colony]"
 
 	cp "$conf" "$before"

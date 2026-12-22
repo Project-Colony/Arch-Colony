@@ -79,7 +79,7 @@ jobs:
         run: |
           # makepkg refuses to run as root.
           useradd -m builder
-          cp -r packages/colony-mirrorlist ~builder/
+          cp -R packages/colony-mirrorlist ~builder/
           chown -R builder: ~builder/colony-mirrorlist
           (cd ~builder/colony-mirrorlist && runuser -u builder -- makepkg --noconfirm)
           mkdir -p repo/out
@@ -118,7 +118,7 @@ jobs:
           for v in "${variants[@]}"; do
             work=$(mktemp -d)
             # The two template directories iso/build.sh resolves.
-            cp -r iso/install/airootfs/etc/calamares iso/install/syslinux "$work/"
+            cp -R iso/install/airootfs/etc/calamares iso/install/syslinux "$work/"
             mapfile -t templates < <(find "$work" -name '*.in')
             python tools/resolve-theme.py "$themes" "$v" "${templates[@]}" | tail -n 1
             # resolve-theme.py checks the templates it fills. A placeholder
@@ -214,7 +214,7 @@ jobs:
             done
 
             echo "::group::$name"
-            cp -r "$dir" /build/
+            cp -R "$dir" /build/
             chown -R builder: "/build/$name"
             cd "/build/$name"
 

@@ -166,7 +166,7 @@ refused "a database signed by a foreign key" pacman.conf db-foreign
 
 echo "==> the installer's offline repository"
 if [[ -n $PREBUILT ]]; then
-	cp -r "$OUT/offline" "$TEST/offline" || fail "repo/out has no offline repository"
+	cp -R "$OUT/offline" "$TEST/offline" || fail "repo/out has no offline repository"
 else
 	"$ROOT/iso/offline-repo.sh" "$TEST/offline" colony-mirrorlist
 fi

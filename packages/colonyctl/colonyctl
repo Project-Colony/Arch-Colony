@@ -102,7 +102,7 @@ cmd_status() {
 
 	echo
 	echo "${B}packages${R}"
-	if pacman-conf --repo-list 2>/dev/null | grep -qx colony; then
+	if pacman-conf --repo-list 2>/dev/null | grep -x colony >/dev/null; then
 		field "[colony]" "${OK}configured${R}"
 		# Reachability, not just configuration. A declared repository that
 		# cannot be synchronised breaks every pacman -Syu on the machine, so it

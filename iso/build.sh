@@ -75,7 +75,7 @@ $SUDO rm -rf "$WORK"
 [[ -e $WORK ]] && { echo "could not clear $WORK - refusing to build against a stale work tree" >&2; exit 1; }
 mkdir -p "$WORK" "$DEST"
 STAGE="$WORK/profile"
-cp -r "$SRC" "$STAGE"
+cp -R "$SRC" "$STAGE"
 
 # The inputs that do not live in this repository, at the commits iso/pins.env
 # pins, so that the same commit of Arch Colony builds the same installer.
