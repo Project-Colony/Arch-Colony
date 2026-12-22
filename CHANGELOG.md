@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.8](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.7...v0.1.8) (2026-12-16)
+
+
+### Fixes
+
+* rebuild Calamares against kpmcore 26.12 ([#24](https://github.com/Project-Colony/Arch-Colony/issues/24)) ([6b585d2](https://github.com/Project-Colony/Arch-Colony/commit/6b585d2d2ad0f16b28cecb1db74272efdce56665))
+
+## [0.1.7](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.6...v0.1.7) (2026-12-16)
+
+
+### Fixes
+
+* ship Colony Firewall Control 0.10.0 ([#21](https://github.com/Project-Colony/Arch-Colony/issues/21)) ([3696198](https://github.com/Project-Colony/Arch-Colony/commit/3696198a2f4df4b26ac9553ca45ae700e5892a43))
+
 ## [0.1.6](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.5...v0.1.6) (2026-12-02)
 
 
