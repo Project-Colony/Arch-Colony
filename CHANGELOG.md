@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.10](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.9...v0.1.10) (2026-12-24)
+
+
+### Fixes
+
+* install the firewall on images without gcc-libs ([#28](https://github.com/Project-Colony/Arch-Colony/issues/28)) ([46373dc](https://github.com/Project-Colony/Arch-Colony/commit/46373dc456cc0e060324c9831ddc8e342b42f787))
+
+
+### Documentation
+
+* rewrite the documentation in English and shorten the README ([#27](https://github.com/Project-Colony/Arch-Colony/issues/27)) ([64a695d](https://github.com/Project-Colony/Arch-Colony/commit/64a695dc1392a05ab4b32b33de0812971e40c28e))
+
 ## [0.1.9](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.8...v0.1.9) (2026-12-22)
 
 
