@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.11](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.10...v0.1.11) (2026-12-24)
+
+
+### Fixes
+
+* ship Colony Firewall Control 0.11.0 ([#30](https://github.com/Project-Colony/Arch-Colony/issues/30)) ([3b9694d](https://github.com/Project-Colony/Arch-Colony/commit/3b9694d720537617e1c870571853e4d1a7119c9d))
+
 ## [0.1.10](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.9...v0.1.10) (2026-12-24)
 
 
