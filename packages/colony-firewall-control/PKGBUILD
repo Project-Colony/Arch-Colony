@@ -39,7 +39,7 @@
 pkgbase=colony-firewall-control
 pkgname=('colony-firewall-control' 'colony-firewall-control-ebpf')
 pkgver=0.10.0
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url='https://github.com/Project-Colony/Colony-Firewall-Control'
 license=('GPL-3.0-or-later')
@@ -74,7 +74,7 @@ makedepends=(
 	# installs only the global arrays, so a split PKGBUILD has to list what
 	# its packages need here too for check() to run against them; namcap
 	# reports a missing one as an error.
-	'gcc-libs'
+	'libgcc'
 	'hicolor-icon-theme'
 	'libxkbcommon'
 	'nftables'
@@ -236,7 +236,7 @@ check() {
 package_colony-firewall-control() {
 	pkgdesc='Per-application firewall for Colony: daemon, CLI and UI'
 	depends=(
-		'gcc-libs'
+		'libgcc'
 		'glibc'
 		# /usr/bin/nft is required by colony-firewall-nft.service and by the
 		# cleanup in pre_remove.
