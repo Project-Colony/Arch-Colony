@@ -1,10 +1,7 @@
 # tools/
 
-Outillage de développement : ce qui aide à construire Arch Colony sans faire partie
-d'Arch Colony.
-
-Rien de ce qui vit ici n'est livré à un utilisateur. Ce qui est livré est un paquet, dans
-[`../packages/`](../packages/README.md).
+Development tools: what helps build Arch Colony without being part of it. Nothing here is
+shipped to users. What is shipped is a package, in [`../packages/`](../packages/README.md).
 
 ## Checks run by CI
 
@@ -16,7 +13,7 @@ and on every push to `main`, in an `archlinux:base-devel` container.
 | shellcheck on every `*.sh`, `colonyctl` and the install scriptlets, `zsh -n` on the live session's `.zlogin`, `py_compile` on `tools/*.py` | the same commands |
 | actionlint on every workflow, shellcheck included on each `run:` | `actionlint` |
 | Which packages a release builds, and that a version older than the published one is refused | `tools/test-pending-packages.sh` |
-| [ADR-0002](../docs/decisions/0002-regle-de-non-recouvrement.md): nothing in `packages/` shadows `[core]`, `[extra]` or `[multilib]` | `tools/check-shadowing.sh` |
+| [ADR-0002](../docs/decisions/0002-no-shadowing.md): nothing in `packages/` shadows `[core]`, `[extra]` or `[multilib]` | `tools/check-shadowing.sh` |
 | The `colony-mirrorlist` SigLevel migration | `tools/test-mirrorlist-migration.sh` |
 | The signed `[colony]` chain end to end, and the installer's offline firewall repository through its own `pacman.conf`, which refuses an unsigned database or package, signed in CI with a throwaway key | `tools/test-repo.sh` |
 | The installer and boot menu templates resolve in every palette of the pinned `themes.json`, with no placeholder left in the boot menu, and the package tree generates from the pinned archinstall | `iso/fetch-inputs.sh DIR`, then `tools/resolve-theme.py` and `tools/gen-netinstall.py` |

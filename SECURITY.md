@@ -94,7 +94,7 @@ accepts an unsigned database. `colonyctl status` (from `colonyctl`
 The primary key only certifies. Signatures are made by a separate signing
 subkey (RSA 4096, expiring 2029-08-18), so that subkey can be replaced without
 asking anyone to trust a new key. The reasoning is in
-[ADR-0008](docs/decisions/0008-chaine-de-confiance.md). Only that subkey is in
+[ADR-0008](docs/decisions/0008-chain-of-trust.md). Only that subkey is in
 CI, as the `ARCH_COLONY_GPG_SIGNING_SUBKEY` secret of the `release`
 environment, used by two jobs that build nothing; see
 [ADR-0010](docs/decisions/0010-signing-in-ci.md).
