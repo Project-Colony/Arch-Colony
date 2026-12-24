@@ -1,7 +1,7 @@
 # ADR-0010 - Signing and publishing in CI
 
 **Status**: accepted - 2026-10-12. Supersedes the publication part of
-[ADR-0008](0008-chaine-de-confiance.md); its choice of key, of a separate
+[ADR-0008](0008-chain-of-trust.md); its choice of key, of a separate
 signing subkey and of GitHub releases as hosting stands.
 
 ## Context

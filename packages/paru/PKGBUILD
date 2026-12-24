@@ -10,7 +10,7 @@
 # derivative ships.
 #
 # arch is x86_64 only here - upstream lists seven architectures, we target one
-# (see docs/feuille-de-route.md, other architectures are not planned).
+# (see docs/roadmap.md, other architectures are not planned).
 
 pkgname=paru
 pkgver=2.2.1

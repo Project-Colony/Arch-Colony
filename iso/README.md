@@ -1,29 +1,44 @@
 # iso/
 
-Profils `archiso`, un par édition, plus une base commune.
+The `archiso` profiles, and the scripts that build an image from one of them.
 
 ```
-base/        ce que les deux éditions partagent
-hyprland/    édition d'identité
-plasma/      édition complète
+base/        the smallest image that boots, to a root shell (milestone J1)
+install/     the installer, the image that releases publish
 ```
 
-## Règle
+`./iso/build.sh install` builds the installer, and `./iso/build.sh` alone builds `base`. The
+two editions of [ADR-0005](../docs/decisions/0005-two-editions.md), Hyprland and Plasma, have
+no profile yet.
 
-Un profil ISO **choisit des paquets**, il n'en fabrique pas. Aucun fichier livré par un ISO
-qui ne vienne d'un paquet de `[colony]` ou du socle - voir
-[ADR-0007](../docs/decisions/0007-configuration-en-paquets.md). L'`airootfs` d'un profil se
-limite à ce qui est propre à l'environnement live et n'a aucun sens sur un système installé.
+## What a profile may contain
 
-Conséquence utile : ce qui marche sur l'ISO marche après installation, parce que c'est le
-même paquet.
+A profile chooses packages and makes none. Every file an ISO ships comes from a package, in
+`[colony]` or in the base: see
+[ADR-0007](../docs/decisions/0007-configuration-in-packages.md). A profile's `airootfs`
+holds only what belongs to the live session and has no meaning on an installed system. What
+works on the ISO then works after installation, because it is the same package.
 
-## À traiter au moment de J1
+The installer does not fully meet that rule yet. The installed system is a copy of the live
+filesystem, cleaned by
+[`shellprocess_cleanup.conf`](install/airootfs/etc/calamares/modules/shellprocess_cleanup.conf),
+and a few `airootfs` files that no package owns stay on it. The `.network` files that
+`systemd-networkd` reads are among them.
 
-- L'environnement live a besoin de réseau pour installer. Décider si CFC y est actif -
-  probablement non, et le documenter comme un choix plutôt que le laisser par défaut.
-- Les deux éditions doivent partager `base/` autant que possible. La qualité de cette
-  séparation détermine le coût de J5.
+## The live session
+
+The network stays down until you answer yes to the question at boot. Only the optional
+software page needs it, and the rest of the installation works offline.
+
+The firewall is not installed on the live session, on purpose. It would hand the installer a
+fail-closed table and no network to finish with.
+
+## Sharing between profiles
+
+The two editions should share as much as possible, and how well that is done decides what
+[J5](../docs/roadmap.md#j5-the-plasma-edition) costs. Nothing is shared today: `build.sh`
+builds from one profile directory, and `install/` is a complete profile of its own, not a
+layer on top of `base/`.
 
 ## Pinned inputs
 
@@ -39,6 +54,11 @@ generates the package tree from the new inputs before it merges.
 
 ## The firewall on installed systems
 
+At boot, systemd loads the filtering table first, then the daemon, then the system rules,
+then the network. Without those rules the fail-closed table refuses DNS, DHCP, NTP and
+`pacman`, and the machine looks as if its network were broken. The bundle has twelve rules,
+and only those whose program is installed are added: nine on a console install of 0.1.8.
+
 Every installed system gets Colony Firewall Control, online or offline. The installer's
 cleanup step installs `colony-firewall-defaults`, `colony-firewall-control` and
 `colony-firewall-control-ebpf` into the target from a small signed repository the
@@ -53,6 +73,4 @@ repository its signing job made, from `repo/out/offline`, and checks its signatu
 [`pacman.conf`](install/airootfs/usr/share/colony/offline-repo/pacman.conf) next to it
 requires a Colony signature on the database and on every package.
 
-The live session never installs from it. A live medium that enabled the firewall
-would hand the installer a fail-closed table and no network to finish with.
-
+The live session never installs from it.

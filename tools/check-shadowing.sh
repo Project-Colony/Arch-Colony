@@ -63,7 +63,7 @@ if (( violations )); then
 	echo >&2
 	echo "$violations violation(s) of ADR-0002." >&2
 	echo "A package that shadows the base does not belong in [colony]." >&2
-	echo "See docs/decisions/0002-regle-de-non-recouvrement.md" >&2
+	echo "See docs/decisions/0002-no-shadowing.md" >&2
 	exit 1
 fi
 

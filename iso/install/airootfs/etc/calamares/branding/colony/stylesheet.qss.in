@@ -2,7 +2,7 @@
  *
  * Every colour is a palette field name between at-signs, filled in at ISO build time
  * from Project-Colony-Resources/generated/themes.json (tools/resolve-theme.py).
- * No colour is written here (principe 4), and a field name that does not exist
+ * No colour is written here (principle 4), and a field name that does not exist
  * fails the build instead of shipping a rule Qt would drop without a word.
  *
  * Selectors: Qt widget classes, plus the object names Calamares 3.4 sets on its

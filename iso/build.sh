@@ -2,7 +2,7 @@
 # Build an Arch Colony ISO from a profile under iso/.
 #
 #   ./iso/build.sh            build the "base" profile
-#   ./iso/build.sh hyprland   build another profile
+#   ./iso/build.sh install    build the installer
 #
 # COLONY_THEME=family/variant picks the palette (default stellar_blade/lily);
 # see generated/themes.json in Project-Colony-Resources for the choices.
@@ -88,7 +88,7 @@ REPO_URL=${PKGS// /%20}
 sed -i "s|@COLONY_REPO@|$REPO_URL|g" "$STAGE/pacman.conf"
 
 # Colours come from the token system, never from a file in this repository
-# (principe 4). The staged profile's templates are filled in here from
+# (principle 4). The staged profile's templates are filled in here from
 # Project-Colony-Resources' generated artifact - the same artifact every other
 # Colony program consumes, rather than a second copy of the palette, fetched at
 # the commit iso/pins.env names. A template names palette fields directly

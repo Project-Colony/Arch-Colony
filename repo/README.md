@@ -1,32 +1,39 @@
 # repo/
 
-Construction, signature et publication du dépôt `[colony]`.
-
-## Chaîne
+Builds and signs the packages of the `[colony]` repository on a local machine.
 
 ```
-packages/<nom>/PKGBUILD
-   ↓  construction en chroot propre (devtools)
-   ↓  signature du paquet
-   ↓  repo-add dans la base de données
-   ↓  signature de la base de données
-   ↓  publication
-[colony] servi aux utilisateurs
+packages/<name>/PKGBUILD
+   built in a clean chroot (devtools)
+   signed
+   added to the database by repo-add
+   the database signed
+   published
+[colony], as users get it
 ```
 
-## Points qui se paient cher s'ils sont bâclés
+`build.sh` does the first two steps, into `repo/out/`. For a release, the workflow does them
+all, and builds in a fresh `archlinux:base-devel` container instead of a devtools chroot.
 
-**La clé de signature.** Elle est la racine de confiance de toute machine Arch Colony. Où
-vit la clé privée, qui y a accès, et comment on révoque en cas de compromission sont des
-questions à trancher **avant** le premier paquet publié - après, chaque utilisateur installé
-est un coût de migration.
+This was milestone [J0](../docs/roadmap.md#j0-the-repository-exists), the first one, because
+a mistake here costs every user a reinstall.
 
-**La construction en chroot propre.** Construire sur la machine de développement produit des
-paquets qui dépendent de ce qui s'y trouvait par hasard. `devtools` existe pour ça.
+## What is expensive to get wrong
 
-**L'amorçage de la confiance.** `colony-keyring` doit être installable avant que le dépôt ne
-soit vérifiable, ce qui est circulaire. Le mécanisme employé par `archlinux-keyring` est la
-référence à suivre.
+The signing key is the root of trust of every Arch Colony machine. Where the private key
+lives, who can use it and how it is revoked had to be settled before the first package was
+published, since every installed machine is a migration cost afterwards.
+[ADR-0008](../docs/decisions/0008-chain-of-trust.md) and
+[ADR-0010](../docs/decisions/0010-signing-in-ci.md) settle the first two, and
+[SECURITY.md](../SECURITY.md#the-signing-key) the third.
+
+Packages are built in a clean chroot because building on the development machine produces
+packages that depend on whatever happened to be installed there. `devtools` exists for that.
+
+Bootstrapping the trust is circular: `colony-keyring` has to be installed before the
+repository can be verified. It follows the mechanism of `archlinux-keyring`. The images
+carry the package, and an existing Arch Linux has to
+[trust the key by hand](../docs/signing.md#packages) first.
 
 ## Publishing
 
@@ -38,8 +45,3 @@ leaves its owner. See [ADR-0010](../docs/decisions/0010-signing-in-ci.md).
 `build.sh` builds and signs packages locally, for testing an image with
 `iso/build.sh`. `genkey.sh` is the offline tool that created the key, kept for the
 record and for a key rotation; it never runs in CI.
-
-## Jalon
-
-C'est [J0](../docs/feuille-de-route.md#j0--le-dépôt-existe---fait-le-2026-08-19), le premier, précisément parce
-qu'une erreur ici se paie par une réinstallation chez tout le monde.

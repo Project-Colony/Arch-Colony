@@ -21,7 +21,7 @@
 #
 # ANSI_COLOR is 38;2;255;210;62, i.e. #ffd23e, the accent of the stellar_blade/lily
 # variant in Project-Colony-Resources. It is transcribed here rather than generated;
-# turning it into a colony-tokens target is J3 work (principe 4).
+# turning it into a colony-tokens target is J3 work (principle 4).
 
 pkgname=colony-release
 pkgver=20260820

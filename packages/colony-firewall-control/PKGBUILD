@@ -34,7 +34,7 @@
 # transaction, which is precisely the pairing bpf-linker's README endorses.
 #
 # The test applied here is ADR-0002's, see
-# docs/decisions/0002-regle-de-non-recouvrement.md.
+# docs/decisions/0002-no-shadowing.md.
 
 pkgbase=colony-firewall-control
 pkgname=('colony-firewall-control' 'colony-firewall-control-ebpf')

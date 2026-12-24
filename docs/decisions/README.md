@@ -1,33 +1,32 @@
-# Décisions d'architecture
+# Architecture decisions
 
-Un fichier par choix structurant. Une ADR n'est jamais réécrite : quand une décision change,
-on en écrit une nouvelle qui remplace l'ancienne, et l'ancienne passe en *remplacée* avec un
-lien. L'historique des choix vaut autant que les choix eux-mêmes.
+One file per structural choice. An ADR is never rewritten: when a decision changes, a new
+one is written to replace it, and the old one is marked *superseded* with a link. The
+history of the choices is worth as much as the choices themselves.
 
-| № | Décision | Statut |
+| No. | Decision | Status |
 |---|---|---|
-| [0001](0001-derivee-sans-fork.md) | Arch Colony est une dérivée, pas un fork | acceptée |
-| [0002](0002-regle-de-non-recouvrement.md) | L'overlay ne recouvre jamais un paquet d'Arch | acceptée |
-| [0003](0003-lsm-par-etapes.md) | Durcissement LSM par étapes, SELinux en cible | acceptée |
-| [0004](0004-noyau-linux-hardened.md) | Noyau `linux-hardened`, sans paquet maison | acceptée et validée |
-| [0005](0005-deux-editions.md) | Deux éditions : Hyprland et KDE Plasma | acceptée |
-| [0006](0006-installateur-calamares.md) | Installateur Calamares brandé Colony | acceptée |
-| [0007](0007-configuration-en-paquets.md) | Toute configuration est livrée comme paquet | acceptée |
-| [0008](0008-chaine-de-confiance.md) | Chaîne de confiance et hébergement du dépôt | acceptée; publication superseded by 0010 |
-| [0009](0009-pile-du-bureau.md) | Pile du bureau : ce qu'on réutilise, ce qu'on écrit | acceptée |
+| [0001](0001-derived-not-forked.md) | Arch Colony is a derivative, not a fork | accepted |
+| [0002](0002-no-shadowing.md) | The no-shadowing rule: the overlay never shadows an Arch package | accepted |
+| [0003](0003-lsm-in-stages.md) | LSM hardening in stages, with SELinux as the target | accepted |
+| [0004](0004-linux-hardened-kernel.md) | Arch's `linux-hardened` kernel, no package of our own | accepted and validated |
+| [0005](0005-two-editions.md) | Two editions: Hyprland and KDE Plasma | accepted |
+| [0006](0006-calamares-installer.md) | Calamares installer with Colony branding | accepted |
+| [0007](0007-configuration-in-packages.md) | All configuration ships as packages | accepted |
+| [0008](0008-chain-of-trust.md) | Chain of trust and repository hosting | accepted; publication superseded by 0010 |
+| [0009](0009-desktop-stack.md) | Desktop stack: what we reuse, what we write | accepted |
 | [0010](0010-signing-in-ci.md) | Signing and publishing in CI (supersedes the publication part of 0008) | accepted |
 
-**0002 contraint tout le reste.** Une proposition qui la viole ne se discute pas au cas par
-cas : soit elle est reformulée, soit elle va dans un dépôt opt-in séparé.
+**0002 constrains everything else.** A proposal that violates it is not discussed case by
+case: either it is reworded, or it goes into a separate opt-in repository.
 
-**0004 a été validée le 2026-08-21.** L'hypothèse qui la retenait - la présence de BTF dans
-`linux-hardened`, sans laquelle le chargeur eBPF de CFC ne peut pas fonctionner - est
-démontrée : les modules du paquet portent une section `.BTF`, qui ne peut exister sans celle
-du noyau.
+0004 was validated on 2026-08-21. It was held back by one hypothesis, the presence of BTF
+in `linux-hardened`, without which CFC's eBPF loader cannot work. That is now proven: the
+package's modules carry a `.BTF` section, which cannot exist without the kernel's own.
 
-## Statuts
+## Statuses
 
-- **proposée** - écrite, pas encore tranchée
-- **acceptée** - en vigueur
-- **acceptée, non validée** - tranchée, mais reposant sur une hypothèse non vérifiée
-- **remplacée par XXXX** - plus en vigueur, conservée pour l'historique
+- *proposed*: written, not settled yet
+- *accepted*: in force
+- *accepted, not validated*: settled, but resting on an unverified hypothesis
+- *superseded by XXXX*: no longer in force, kept for the history
