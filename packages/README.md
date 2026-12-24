@@ -1,29 +1,31 @@
 # packages/
 
-Un répertoire par paquet du dépôt `[colony]`, contenant un `PKGBUILD` et les fichiers qu'il
-installe.
+One directory per package of the `[colony]` repository, with its `PKGBUILD` and the files
+it installs.
 
-## Règle d'admission
+## Admission rule
 
-Un paquet n'entre ici que s'il **n'existe pas** dans `[core]`, `[extra]` ou `[multilib]`.
-Voir [ADR-0002](../docs/decisions/0002-regle-de-non-recouvrement.md). Les paquets qui
-recouvrent la base - la pile SELinux le jour venu - vont dans un dépôt séparé, pas ici.
+A package gets in only if it does not exist in `[core]`, `[extra]` or `[multilib]`: that is
+the no-shadowing rule, [ADR-0002](../docs/decisions/0002-no-shadowing.md).
+`tools/check-shadowing.sh` checks it on every pull request. Packages that do shadow the
+base, such as the SELinux stack when its day comes, go into a separate repository.
 
-## Familles
+## Families
 
-| Famille | Nature | Exemples prévus |
-|---|---|---|
-| Programmes | Nos logiciels | `colony`, `colony-firewall-control`, `spherecord` |
-| Configuration | Des fichiers, aucun code | `colony-desktop-hyprland`, `colony-plymouth-theme` |
-| Méta-paquets | Uniquement des `depends=` | `colony-base`, `colony-hardened` |
-| Amorçage | La racine de confiance | `colony-keyring`, `colony-mirrorlist` |
-| Système | Politique système | `colony-hardening-sysctl`, `colony-release` |
+| Family | What it is | In `[colony]` | Planned |
+|---|---|---|---|
+| Programs | our software | `colony-firewall-control`, `colony-firewall-control-ebpf`, `colonyctl` | `colony`, `spherecord` |
+| Other programs | missing from Arch's repositories, packaged from the AUR | `calamares`, `paru` | |
+| Configuration | files, no code | | `colony-desktop-hyprland`, `colony-plymouth-theme` |
+| Meta-packages | nothing but `depends=` | | `colony-base`, `colony-hardened` |
+| Bootstrap | the root of trust | `colony-keyring`, `colony-mirrorlist` | |
+| System | system identity and policy | `colony-release`, `colony-mkinitcpio`, `colony-firewall-defaults` | `colony-hardening-sysctl`, `colony-nftables` |
 
 ## Conventions
 
-- Préfixe `colony-`, sauf pour les programmes portant déjà leur propre nom.
-- Tout fichier de `/etc` modifiable par l'utilisateur est déclaré dans `backup=`.
-- Les `.install` sont réservés à ce qui ne peut pas être un fichier : `daemon-reload`, mise à
-  jour de cache, `vconsole`. Jamais de copie de fichiers.
-- Configuration de session : dans `/etc/skel` pour les nouveaux comptes, et
-  `/usr/share/colony/` comme référence. Un paquet n'écrit pas dans `/home`.
+- The name starts with `colony-`, except for programs that already have a name of their own.
+- Every file in `/etc` that the user may edit is declared in `backup=`.
+- `.install` scriptlets are for what cannot be a file: a `daemon-reload`, a cache update,
+  `vconsole`, enabling a unit through its preset. They never copy files.
+- Session configuration goes into `/etc/skel` for new accounts, and into
+  `/usr/share/colony/` as a reference. A package does not write to `/home`.
