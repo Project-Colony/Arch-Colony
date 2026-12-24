@@ -3,7 +3,7 @@
 # CFC starts on profile `balanced` with no rules, and with no rules every
 # outbound flow is refused until someone answers a prompt. Enabling it from a
 # scriptlet would hand the user a machine that looks exactly like a broken
-# network on first boot - the failure mode principe 5 and the J4 section of the
+# network on first boot - the failure mode principle 5 and the J4 section of the
 # roadmap both warn about. Turning it on is a distribution policy decision, and
 # under ADR-0007 that belongs in a systemd preset shipped by a Colony
 # configuration package, seeded with `cfc rules bootstrap-defaults`. That is

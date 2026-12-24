@@ -1,6 +1,6 @@
 # Arch Colony installer branding - a template.
 #
-# No colour is written in this repository (principe 4). The four the sidebar
+# No colour is written in this repository (principle 4). The four the sidebar
 # needs are named below as palette fields (@bg_sidebar@, ...) and filled in by
 # iso/build.sh from Project-Colony-Resources' generated/themes.json, through
 # tools/resolve-theme.py. The rest of the installer is styled the same way by
