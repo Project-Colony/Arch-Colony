@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.9](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.8...v0.1.9) (2026-12-22)
+
+
+### Fixes
+
+* clear the warnings shellcheck 0.12 adds ([#22](https://github.com/Project-Colony/Arch-Colony/issues/22)) ([5854454](https://github.com/Project-Colony/Arch-Colony/commit/5854454bf006353e42c4873fba5acc503ba6172f))
+
 ## [0.1.8](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.7...v0.1.8) (2026-12-16)
 
 
