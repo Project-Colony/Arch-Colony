@@ -43,13 +43,13 @@ Colony Firewall Control will start at the next boot, before the network:
 
   colony-firewall-nft    the filtering table, fail-closed
   colony-firewalld       the daemon
-  colony-firewall-seed   the twelve `system` rules - DNS, DHCP, NTP, pacman, ssh
+  colony-firewall-seed   the default rules - DNS, DHCP, NTP, pacman and its keys, ssh
 
 systemd-networkd and NetworkManager start after all three, so the machine is
 never on a network unfiltered, and it already has the rules it needs to get a
 lease and resolve names when it gets there.
 
-Anything outside those twelve rules - a browser, a chat client - is held until
+Anything outside those rules - a browser, a chat client - is held until
 you answer a prompt. The tray and the window do that; `sudo cfc prompts` does
 it from a terminal.
 
