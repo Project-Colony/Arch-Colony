@@ -23,7 +23,8 @@
 # `cfc rules bootstrap-defaults` is idempotent - bundle_add counts what is
 # already present and skips it - so this runs on every boot without a stamp file
 # and without a state directory to go stale. It runs as root, which CFC 0.8.0
-# still lets change the rules.
+# still lets change the rules. seed-pacman-keys.sh follows the same rules for
+# the two that Arch needs beyond the bundle.
 
 [Unit]
 Description=Seed Colony Firewall's default rules
@@ -38,6 +39,7 @@ Wants=network-pre.target
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/bin/cfc rules bootstrap-defaults
+ExecStart=/usr/lib/colony-firewall-defaults/seed-pacman-keys.sh
 
 [Install]
 WantedBy=multi-user.target

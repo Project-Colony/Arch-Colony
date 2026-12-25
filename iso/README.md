@@ -58,6 +58,7 @@ At boot, systemd loads the filtering table first, then the daemon, then the syst
 then the network. Without those rules the fail-closed table refuses DNS, DHCP, NTP and
 `pacman`, and the machine looks as if its network were broken. The bundle has twelve rules,
 and only those whose program is installed are added: nine on a console install of 0.1.8.
+Two more let root's `dirmngr` refresh pacman's keys every week, an Arch default.
 
 Every installed system gets Colony Firewall Control, online or offline. The installer's
 cleanup step installs `colony-firewall-defaults`, `colony-firewall-control` and

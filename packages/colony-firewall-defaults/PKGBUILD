@@ -11,7 +11,8 @@
 #
 #   colony-firewall-nft     the fail-closed table, first
 #   colony-firewalld        the daemon
-#   colony-firewall-seed    the `system` bundle - DNS, DHCP, NTP, pacman, ssh
+#   colony-firewall-seed    the `system` bundle - DNS, DHCP, NTP, pacman, ssh -
+#                           and the refresh of pacman's keys
 #
 # all three before network-pre.target, so systemd-networkd and NetworkManager
 # start on a machine that is filtered and already has the rules it needs to get
@@ -24,7 +25,7 @@
 
 pkgname=colony-firewall-defaults
 pkgver=20260821
-pkgrel=4
+pkgrel=5
 pkgdesc='Arch Colony defaults for Colony Firewall Control: enabled, seeded, inbound off'
 arch=('any')
 url='https://github.com/Project-Colony/Arch-Colony'
@@ -38,12 +39,16 @@ depends=(
 )
 install="$pkgname.install"
 source=('colony-firewall-seed.service'
+        'seed-pacman-keys.sh'
         '80-colony-firewall.preset')
-sha256sums=('SKIP' 'SKIP')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
 
 package() {
 	install -Dm644 colony-firewall-seed.service \
 		"$pkgdir/usr/lib/systemd/system/colony-firewall-seed.service"
+
+	install -Dm755 seed-pacman-keys.sh \
+		"$pkgdir/usr/lib/colony-firewall-defaults/seed-pacman-keys.sh"
 
 	install -Dm644 80-colony-firewall.preset \
 		"$pkgdir/usr/lib/systemd/system-preset/80-colony-firewall.preset"
