@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.12](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.11...v0.1.12) (2026-12-25)
+
+
+### Fixes
+
+* let root refresh pacman's keys through the firewall ([#32](https://github.com/Project-Colony/Arch-Colony/issues/32)) ([dd76646](https://github.com/Project-Colony/Arch-Colony/commit/dd76646b1031a6e5f4d7a5f7e40ab2b973258689))
+* ship Colony Firewall Control 0.11.1 ([#34](https://github.com/Project-Colony/Arch-Colony/issues/34)) ([4edf065](https://github.com/Project-Colony/Arch-Colony/commit/4edf065bffd650a1f0ec72ded72a3ba0b9156344))
+
 ## [0.1.11](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.10...v0.1.11) (2026-12-24)
 
 
