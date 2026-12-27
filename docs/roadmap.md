@@ -147,9 +147,9 @@ filters in both directions, and the machine still has a network.
 - a spare `linux-lts` boot entry, which
   [ADR-0004](decisions/0004-linux-hardened-kernel.md) leaves to this milestone
 
-Of all this, only the outbound side of CFC is done. `colony-firewall-defaults` enables CFC and
-seeds its system rules on every installation, online or offline. Inbound filtering is off,
-and AppArmor is not active.
+Of all this, only CFC is done. `colony-firewall-defaults` enables it and seeds its system
+rules on every installation, online or offline. Since CFC 0.12.0 a new installation filters
+incoming connections too, from the first boot. AppArmor is not active.
 
 ### What can silently cost CFC its kernel layer
 
@@ -172,9 +172,12 @@ denials stay until `rm -rf /sys/fs/bpf/colony-firewall`.
 A fail-closed inbound policy enabled at boot is the surest way to ship an ISO that looks
 like a network failure and, on a remote machine, to lock the user out. J4 does not ship
 without the guard
-([principle 5](principles.md#5-hardening-nobody-can-see-gets-switched-off)). The one CFC has
-today admits a live session but does not survive a reboot, which is why
-`colony-firewall-defaults` keeps inbound filtering disabled.
+([principle 5](principles.md#5-hardening-nobody-can-see-gets-switched-off)). Until 0.12.0
+the one CFC had admitted a live session but did not survive a reboot, and inbound filtering
+stayed off here. The daemon now switches it on itself, once, at the first start of a new
+installation. It stores the rules for SSH first, and leaves incoming connections open, with
+the reason in `cfc status`, when it cannot find the port of SSH or a VPN may be the only way
+to it. An upgrade switches nothing on or off.
 
 Estimated at four to eight weeks, with high risk: this is the milestone where things break
 silently.
