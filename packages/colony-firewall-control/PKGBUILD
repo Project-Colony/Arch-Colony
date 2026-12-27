@@ -260,9 +260,12 @@ package_colony-firewall-control() {
 		'libbpf: mandatory interface filters for application confinement'
 		'libnotify: desktop notifications on new prompts'
 		'libx11: run the GUI in X11/XWayland sessions'
+		'libxcursor: run the GUI in X11/XWayland sessions'
+		'libxi: run the GUI in X11/XWayland sessions'
+		'libxkbcommon-x11: run the GUI in X11/XWayland sessions'
 		# Optional, as upstream has it. Without polkit those requests are
 		# refused with the reason, and `sudo cfc` still makes the change.
-		'polkit: administrator prompt when the app or tray pauses filtering or imports rules'
+		'polkit: administrator prompt when the app or tray pauses filtering, imports rules or lets other machines in'
 	)
 	backup=('etc/colony-firewall/daemon.toml')
 	install="$pkgbase.install"
@@ -278,9 +281,11 @@ package_colony-firewall-control() {
 		"$pkgdir/usr/lib/systemd/system/colony-firewalld.service"
 	install -Dm644 packaging/systemd/colony-firewall-nft.service \
 		"$pkgdir/usr/lib/systemd/system/colony-firewall-nft.service"
-	# Shipped but never enabled by the scriptlet. Turning on the inbound chain
-	# can strand a machine that is only reachable over the network, so it must
-	# never be something an upgrade does on someone's behalf.
+	# Shipped but never enabled by the scriptlet. `cfc inbound on` or the app
+	# enables it, and the daemon at the first start after a first installation.
+	# Turning on the inbound chain can strand a machine that is only reachable
+	# over the network, so it must never be something an upgrade does on
+	# someone's behalf.
 	install -Dm644 packaging/systemd/colony-firewall-nft-inbound.service \
 		"$pkgdir/usr/lib/systemd/system/colony-firewall-nft-inbound.service"
 
@@ -320,7 +325,8 @@ package_colony-firewall-control() {
 		"$pkgdir/usr/share/icons/hicolor/scalable/apps/colony-firewall.svg"
 
 	# Since 0.8.0 the daemon asks polkit before it lets the app or the tray
-	# pause, resume, import rules or store an Allow that names no program.
+	# pause, resume, import rules or store an Allow that names no program, and
+	# since 0.12.0 before they let other machines in.
 	# Without the action file polkit knows none of those actions and every
 	# such request is refused.
 	install -Dm644 packaging/linux/org.projectcolony.firewall.policy \
@@ -332,6 +338,7 @@ package_colony-firewall-control() {
 	install -Dm644 docs/internals/architecture.md "$pkgdir/usr/share/doc/$pkgname/architecture.md"
 	install -Dm644 docs/guide/hardening.md        "$pkgdir/usr/share/doc/$pkgname/hardening.md"
 	install -Dm644 docs/guide/first-run.md        "$pkgdir/usr/share/doc/$pkgname/first-run.md"
+	install -Dm644 docs/guide/incoming.md         "$pkgdir/usr/share/doc/$pkgname/incoming.md"
 	# `cfc status` points to this guide when nothing is being enforced.
 	install -Dm644 docs/guide/troubleshooting.md  "$pkgdir/usr/share/doc/$pkgname/troubleshooting.md"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

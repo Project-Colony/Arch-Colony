@@ -31,7 +31,10 @@ pkgname = colony-firewall-control
 	optdepends = libbpf: mandatory interface filters for application confinement
 	optdepends = libnotify: desktop notifications on new prompts
 	optdepends = libx11: run the GUI in X11/XWayland sessions
-	optdepends = polkit: administrator prompt when the app or tray pauses filtering or imports rules
+	optdepends = libxcursor: run the GUI in X11/XWayland sessions
+	optdepends = libxi: run the GUI in X11/XWayland sessions
+	optdepends = libxkbcommon-x11: run the GUI in X11/XWayland sessions
+	optdepends = polkit: administrator prompt when the app or tray pauses filtering, imports rules or lets other machines in
 	backup = etc/colony-firewall/daemon.toml
 
 pkgname = colony-firewall-control-ebpf

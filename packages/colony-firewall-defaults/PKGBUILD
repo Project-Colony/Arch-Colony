@@ -22,18 +22,23 @@
 #
 # The order of the first two is CFC's own since 0.7.0. This package only adds
 # the seed and the decision to turn all of it on.
+#
+# Incoming connections are not decided here. On a new installation the daemon
+# starts to filter them by itself, because of a file that the scriptlet of
+# colony-firewall-control leaves. An upgrade changes nothing. Removing this
+# package lifts both directions.
 
 pkgname=colony-firewall-defaults
 pkgver=20260821
-pkgrel=5
-pkgdesc='Arch Colony defaults for Colony Firewall Control: enabled, seeded, inbound off'
+pkgrel=6
+pkgdesc='Arch Colony defaults for Colony Firewall Control: enabled and seeded'
 arch=('any')
 url='https://github.com/Project-Colony/Arch-Colony'
 license=('GPL-3.0-or-later')
 depends=(
-	# 0.8.0, not any version: colony-firewall-seed.service is ordered for the
-	# units CFC ships since 0.7.0, and 0.8.0 is the first one [colony] carries.
-	'colony-firewall-control>=0.8.0'
+	# 0.12.0, not any version: the texts name `cfc inbound`, and before it
+	# nothing stored the rules for SSH ahead of the inbound unit.
+	'colony-firewall-control>=0.12.0'
 	# nft, for the cleanup in pre_remove.
 	'nftables'
 )
