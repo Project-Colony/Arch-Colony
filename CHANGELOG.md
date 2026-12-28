@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.12...v0.2.0) (2026-12-28)
+
+
+### Features
+
+* ship Colony Firewall Control 0.12.0, which asks about incoming connections ([#35](https://github.com/Project-Colony/Arch-Colony/issues/35)) ([b02a7ce](https://github.com/Project-Colony/Arch-Colony/commit/b02a7cea10362c526c39d5879dcce0367e99c814))
+
 ## [0.1.12](https://github.com/Project-Colony/Arch-Colony/compare/v0.1.11...v0.1.12) (2026-12-25)
 
 
