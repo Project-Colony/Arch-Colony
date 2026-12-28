@@ -2,19 +2,14 @@
 #
 # Colony Firewall Control, packaged for [colony] WITH its kernel layer.
 #
-# Upstream's own pkg/PKGBUILD deliberately does not build the eBPF object. Its
-# reasoning is sound for the AUR - on Arch, `rustup` conflicts with `rust`, so a
-# rust-toolchain.toml pinning a nightly is inert and `-Z build-std` fails on
-# stable - but the consequence is a daemon that starts, reports itself healthy,
-# and runs in Degrade::ObjectMissing: no connect4/connect6 cgroup hooks, no
-# sched_process_exec tracking, no DNS capture. Attribution falls back to
-# sock_diag + /proc, and the property that makes CFC worth shipping - enforcement
-# that survives the daemon dying, because the verdicts live in pinned BPF maps
-# the kernel evaluates alone - is simply absent. `[ebpf] enabled = "auto"` makes
-# that a log note rather than an error, so the machine boots looking fine.
+# Without the eBPF object the daemon starts, says that it is healthy and finds
+# the program of a connection with sock_diag and /proc: no connect4/connect6
+# cgroup hooks, no sched_process_exec tracking, no DNS capture, and no
+# enforcement that survives the daemon, because the verdicts live in pinned BPF
+# maps that the kernel evaluates alone. Upstream's own recipe left the object out
+# until 0.12.0. It builds it since 0.12.1, the same way as this one.
 #
-# That is unacceptable for the distribution CFC is the reason for. So this
-# package builds the object, from source, in the clean chroot, using only
+# So this package builds the object, from source, in the clean chroot, using only
 # packages from [core] and [extra].
 #
 # The trick is RUSTC_BOOTSTRAP=1, documented in bpf-linker's own BUILDING.md
@@ -38,7 +33,7 @@
 
 pkgbase=colony-firewall-control
 pkgname=('colony-firewall-control' 'colony-firewall-control-ebpf')
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/Project-Colony/Colony-Firewall-Control'
@@ -85,7 +80,7 @@ source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # pkg/PKGBUILD carries sha256sums=('SKIP') and its README says that must never
 # be published - a repository that signs its packages has no business skipping
 # the check on what went into them.
-sha256sums=('e821fdb7d8aadbc775d3ed0ce1ebf6e3d9bd4ac4eb594e654b46141a8bb23e90')
+sha256sums=('2bb65f38fee83b000e6c3baeb9867ba37871cc6582e0264f40f75119b530bb35')
 
 _srcname="Colony-Firewall-Control-$pkgver"
 
@@ -364,12 +359,10 @@ package_colony-firewall-control-ebpf() {
 	# No depends. The object is data: the daemon loads it at runtime from this
 	# path, and it is deliberately installable without the rest.
 	#
-	# Its own package for two reasons. First, upstream intends to publish
-	# colony-firewall-control to the AUR, and that build ships no object - so
-	# the day both exist under one name, a user who ends up on the AUR build
-	# keeps the kernel layer as long as this package is installed. Second, an
-	# LLVM bump in Arch can require rebuilding just the object, and this makes
-	# that a one-package operation.
+	# Its own package, because an LLVM bump in Arch can require rebuilding just
+	# the object, and this makes that a one-package operation. Upstream's package
+	# contains the same file since 0.12.1, so pacman refuses the two together:
+	# who changes to that one removes this one.
 	#
 	# !strip is load bearing. `strip` removes .BTF, and .BTF is what CO-RE
 	# relocations are computed from - a stripped object loads and then resolves
