@@ -10,6 +10,13 @@
 # colony-firewall-defaults, not this package.
 #
 # Arch convention agrees for a different reason: packages do not enable units.
+#
+# Whether incoming connections are filtered is decided here all the same, by the
+# file post_install leaves for the daemon. CFC's own packages leave it too, and
+# this scriptlet takes the place of theirs. colony-firewall-defaults never
+# writes it.
+
+_state=/var/lib/colony-firewall
 
 post_install() {
 	cat <<'EOF'
@@ -31,20 +38,55 @@ Colony Firewall Control is installed but not running.
   To use the UI: usermod -aG colony-firewall <user>   # then log out and back in
 
                  The group lets the app and the tray reach the daemon. Changes
-                 come from them, and pause, resume and rule import ask for an
-                 administrator password through polkit. Every other program
-                 of that user, cfc without sudo included, is read-only.
+                 come from them, and pause, resume, rule import and the switch
+                 for incoming connections ask for an administrator password
+                 through polkit. Every other program of that user, cfc without
+                 sudo included, is read-only.
 
-  To turn it off: systemctl disable --now colony-firewall-nft colony-firewalld
+  To turn it off: systemctl disable --now colony-firewall-nft-inbound \
+                     colony-firewall-nft colony-firewalld
+                 rm -rf /sys/fs/bpf/colony-firewall
 
                  Not a plain stop: systemd-networkd and NetworkManager require
-                 the table, so stopping or restarting it stops or restarts them.
-
-The inbound chain (colony-firewall-nft-inbound.service) stays off. Enabling it
-on a machine you reach over the network can lock you out at the next reboot:
-its pre-flight guard admits a live session but does not survive a restart.
+                 the tables, so stopping or restarting one stops or restarts
+                 them. The second command lifts what the kernel layer denies
+                 without the daemon. If colony-firewall-defaults is installed,
+                 remove that package instead: it does all this, and its seed
+                 unit would start the daemon again at the next boot.
 
 EOF
+
+	# The daemon switches the filtering of incoming connections on at its first
+	# start when it finds this file. Not where CFC has been before: its rules may
+	# still be there, and nobody expects a server to close.
+	if [ ! -e "$_state" ] &&
+		install -d -m 0750 "$_state" &&
+		install -m 0600 /dev/null "$_state/new-install"; then
+		cat <<'EOF'
+Incoming connections: from the first start of the daemon on, only SSH and .local
+names get in. A server on this machine stops answering until you allow it, in
+the app or with
+  sudo cfc inbound on --keep NAME=anywhere
+To leave incoming connections open, delete this file before the first start:
+  /var/lib/colony-firewall/new-install
+
+EOF
+	else
+		cat <<'EOF'
+Incoming connections are not filtered. To filter them:
+  sudo cfc inbound on
+
+EOF
+	fi
+}
+
+pre_upgrade() {
+	# The unit of 0.11 and before does not load this file, and the daemon that
+	# goes with it does not write it. One that is there is from before a return
+	# to that version, and the new unit would open the ports of rules that are
+	# gone since.
+	grep -qs inbound-open.nft /usr/lib/systemd/system/colony-firewall-nft-inbound.service ||
+		rm -f "$_state/inbound-open.nft"
 }
 
 post_upgrade() {
@@ -80,18 +122,33 @@ administrator password through polkit.
 
 EOF
 	fi
+	if [ "$(vercmp "$2" 0.12.0)" -lt 0 ]; then
+		# The file for a first start, and rules: 0.12 was installed, never ran,
+		# and an older daemon has run since. The next start is not a first one.
+		# From 0.12 on, both are there while the first start waits for the end of
+		# the boot, and an upgrade at that moment must not call it off.
+		[ ! -e "$_state/rules.db" ] || rm -f "$_state/new-install"
+		cat <<'EOF'
+
+0.12.0 can filter incoming connections and ask about them. This upgrade has
+switched nothing on or off. With the new daemon running, cfc inbound shows
+whether they are filtered. To filter them, use sudo cfc inbound on.
+
+EOF
+	fi
 	if systemctl is-active --quiet colony-firewalld.service 2>/dev/null; then
 		cat <<'EOF'
 
-colony-firewalld and its table still run the previous version. Load this one
+colony-firewalld and its tables still run the previous version. Load this one
 when convenient, in this order:
 
   systemctl restart colony-firewalld
-  systemctl reload colony-firewall-nft
+  systemctl try-reload-or-restart colony-firewall-nft colony-firewall-nft-inbound
 
-Reload, not restart: the reload replaces the table atomically, while a restart
-leaves a moment with no table and restarts systemd-networkd and NetworkManager
-with it. Rebooting does both too.
+The second command reloads the tables that are loaded, each one atomically, and
+leaves incoming connections alone where they are not filtered. Not a plain
+restart: it leaves a moment with no table and restarts systemd-networkd and
+NetworkManager with it. Rebooting does both too.
 
 Then quit Colony Firewall and its tray and start them again. The daemon trusts
 only the binaries now installed, so until then they can read but not change
@@ -123,4 +180,16 @@ pre_remove() {
 	# processes started after the daemon died. That is the whole point of them,
 	# and it is also why removing the package has to take them down explicitly.
 	rm -rf /sys/fs/bpf/colony-firewall
+
+	# What the installation has left to do and to say. The rules stay, and a
+	# folder that holds nothing else goes: a later installation is a first one
+	# again.
+	rm -f "$_state/new-install" "$_state/inbound-off-reason"
+	rmdir --ignore-fail-on-non-empty "$_state" 2>/dev/null || true
+	[ ! -e "$_state" ] || cat <<'EOF'
+
+Your rules and the log of connections stay in /var/lib/colony-firewall. Once you
+delete that folder, a later installation is a first one again.
+
+EOF
 }

@@ -34,7 +34,7 @@ from Arch's mirrors. No package in `[colony]` may have the name of one of Arch's
 
 | | |
 |---|---|
-| Firewall | [Colony Firewall Control](https://github.com/Project-Colony/Colony-Firewall-Control), which filters before the network comes up. DNS, DHCP, NTP, `pacman` and `ssh` are allowed from the start, other programs wait for your answer. Inbound filtering is off. |
+| Firewall | [Colony Firewall Control](https://github.com/Project-Colony/Colony-Firewall-Control), which filters before the network comes up. DNS, DHCP, NTP, `pacman` and `ssh` are allowed from the start, other programs wait for your answer. On a new installation other machines cannot connect to yours either, except to SSH if it runs and for `.local` names, until you allow a program or a port. An update of an older installation leaves incoming connections as they were. |
 | Kernel | `linux-hardened`, Arch's own package |
 | Installer | Calamares, with every package of `[core]` and `[extra]` on offer |
 | `colonyctl` | `status` shows what runs and what protects the machine, `update` is `pacman -Syu` |

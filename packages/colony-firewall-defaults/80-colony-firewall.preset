@@ -6,9 +6,9 @@ enable colony-firewalld.service
 enable colony-firewall-seed.service
 enable colony-firewall-nft.service
 
-# Inbound stays off, and this line is the point of writing it down rather than
-# leaving it absent. Enabling the inbound chain can strand a machine reached
-# over the network - its pre-flight guard admits a live session but does not
-# survive the next reboot - so it must remain something a person turns on
-# knowingly, never something an install did to them.
+# Not enabled here, and this line is the point of writing it down rather than
+# leaving it absent. Enabling the inbound unit without the rules that keep SSH
+# open can strand a machine reached over the network. The daemon stores those
+# first and then enables the unit itself: at its first start on a new
+# installation, or when somebody runs `sudo cfc inbound on`.
 disable colony-firewall-nft-inbound.service

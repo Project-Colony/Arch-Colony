@@ -105,8 +105,8 @@ It is not a "secure" distribution in the marketing sense. It ships specific, doc
 mechanisms, and says what they do not cover.
 
 It is not a preconfigured Arch with a wallpaper either. The work is in the system layer:
-the application firewall and the boot chain today, then inbound filtering and an LSM policy
-at [J4](roadmap.md#j4-hardening).
+the application firewall and the boot chain today, then an LSM policy at
+[J4](roadmap.md#j4-hardening).
 
 And it does not try to cover every desktop. There are to be two editions, Hyprland and
 Plasma, properly maintained. The other desktops the installer offers are Arch's packages,

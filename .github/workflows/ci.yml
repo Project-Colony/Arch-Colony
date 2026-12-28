@@ -72,6 +72,9 @@ jobs:
       - name: colony-mirrorlist SigLevel migration
         run: tools/test-mirrorlist-migration.sh
 
+      - name: Firewall scriptlets, incoming connections included
+        run: tools/test-firewall-scriptlets.sh
+
       - name: Which packages a release builds, and no downgrade
         run: tools/test-pending-packages.sh
 

@@ -60,6 +60,15 @@ then the network. Without those rules the fail-closed table refuses DNS, DHCP, N
 and only those whose program is installed are added: nine on a console install of 0.1.8.
 Two more let root's `dirmngr` refresh pacman's keys every week, an Arch default.
 
+Incoming connections are filtered from the first boot on. The scriptlet of
+`colony-firewall-control` leaves the empty file `/var/lib/colony-firewall/new-install` on a
+system that never had the firewall. A minute after the first boot has finished, the daemon
+finds it, stores a rule for `.local` names, and one for SSH if it is in use, enables
+`colony-firewall-nft-inbound` and deletes the file. The installer leaves `sshd` disabled, so
+no port is open for it. An SSH server that is enabled later needs a rule, and `cfc status`
+says so. An upgrade never leaves that file, and switches nothing on or off. Removing
+`colony-firewall-defaults` lifts the filtering of both directions.
+
 Every installed system gets Colony Firewall Control, online or offline. The installer's
 cleanup step installs `colony-firewall-defaults`, `colony-firewall-control` and
 `colony-firewall-control-ebpf` into the target from a small signed repository the
