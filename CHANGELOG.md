@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2](https://github.com/Project-Colony/Arch-Colony/compare/v0.2.1...v0.2.2) (2027-01-01)
+
+
+### Fixes
+
+* **installer:** use the current Colony logo ([#39](https://github.com/Project-Colony/Arch-Colony/issues/39)) ([d40a918](https://github.com/Project-Colony/Arch-Colony/commit/d40a9184a3845688c0947d569d23ee40621ab9f9))
+* ship Colony Firewall Control 0.12.2 ([#41](https://github.com/Project-Colony/Arch-Colony/issues/41)) ([4c7bc86](https://github.com/Project-Colony/Arch-Colony/commit/4c7bc860570c346a97af69b0799ce55438e2afd7))
+
 ## [0.2.1](https://github.com/Project-Colony/Arch-Colony/compare/v0.2.0...v0.2.1) (2026-12-28)
 
 
